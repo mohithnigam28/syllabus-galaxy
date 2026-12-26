@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Self-Check Modal — Syllabus Galaxy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-indigo': '#080C1A',
+        'frosted-slate': '#11182C',
+        'slate-border': '#24304F',
+        'starlight-white': '#F3F6FF',
+        'mastered-gold': '#FFE6A3',
+        'active-sky': '#6CC4FF',
+        'fading-amber': '#D98A4E',
+        'locked-slate': '#4E5D7E',
+        'primary': '#6CC4FF',
+        'on-primary': '#001E2F',
+        'primary-container': '#00344E',
+        'on-primary-container': '#C9E6FF',
+        'secondary': '#FFE6A3',
+        'on-secondary': '#241A00',
+        'secondary-container': '#3C2F00',
+        'on-secondary-container': '#FFEFCC',
+        'tertiary': '#D98A4E',
+        'on-tertiary': '#301400',
+        'tertiary-container': '#4F2500',
+        'on-tertiary-container': '#FFDCC5',
+        'surface': '#080C1A',
+        'surface-container-low': '#0D1224',
+        'surface-container': '#11182C',
+        'surface-container-high': '#18213A',
+        'surface-container-highest': '#202B4A',
+        'on-surface': '#F3F6FF',
+        'on-surface-variant': '#A4AAC5',
+        'outline': '#24304F',
+        'outline-variant': '#4E5D7E',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .observatory-sky {
+      background-color: #080C1A;
+      background-image:
+        radial-gradient(1px 1px at 14% 22%, rgba(243, 246, 255, 0.24) 50%, transparent 100%),
+        radial-gradient(1px 1px at 38% 68%, rgba(108, 196, 255, 0.2) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 28%, rgba(255, 230, 163, 0.22) 50%, transparent 100%),
+        radial-gradient(1px 1px at 84% 74%, rgba(243, 246, 255, 0.2) 50%, transparent 100%);
+      background-size: 420px 360px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] observatory-sky relative flex items-center justify-center p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Faint Background Constellation Silhouette -->
+    <svg viewBox="0 0 1440 900" class="pointer-events-none absolute inset-0 w-full h-full opacity-25" aria-hidden="true">
+      <line x1="180" y1="260" x2="380" y2="380" stroke="#24304F" stroke-width="1.2"></line>
+      <line x1="380" y1="380" x2="620" y2="310" stroke="#FFE6A3" stroke-width="1.4"></line>
+      <line x1="620" y1="310" x2="880" y2="410" stroke="#6CC4FF" stroke-width="1.4"></line>
+      <line x1="880" y1="410" x2="1140" y2="290" stroke="#24304F" stroke-width="1.2"></line>
+      <circle cx="180" cy="260" r="6" fill="#FFE6A3"></circle>
+      <circle cx="380" cy="380" r="6" fill="#FFE6A3"></circle>
+      <circle cx="620" cy="310" r="6" fill="#D98A4E"></circle>
+      <circle cx="880" cy="410" r="6" fill="#6CC4FF"></circle>
+      <circle cx="1140" cy="290" r="4" fill="#4E5D7E"></circle>
+    </svg>
+
+    <!-- Backdrop Scrim -->
+    <div class="fixed inset-0 bg-surface/70 backdrop-blur-sm" aria-hidden="true"></div>
+
+    <!-- Centered Quick Self-Check Modal -->
+    <section role="dialog" aria-modal="true" aria-labelledby="self-check-title" class="relative z-10 w-full max-w-2xl rounded-lg bg-surface-container/95 backdrop-blur-md border border-outline flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <header class="px-gutter-xl py-gutter-lg border-b border-outline flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">Lagrangian Formalism · 68%</span>
+          </div>
+          <h1 id="self-check-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Quick Self-Check</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span id="question-counter" class="font-mono text-mono-sm text-on-surface-variant px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline tabular-nums" data-design-text-token="mono-sm">1 / 3</span>
+          <!-- COMPONENT: button-icon -->
+          <a href="../galaxy-map-workspace/GalaxyMapWorkspace.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Progress Bar -->
+      <div class="h-1 w-full bg-surface-container-low">
+        <div id="quiz-progress-bar" class="h-full bg-primary transition-transform duration-surface-enter origin-left" style="width: 33.3%;"></div>
+      </div>
+
+      <!-- Question Body -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <p id="question-prompt" class="font-headline text-title-md text-on-surface text-pretty" data-design-text-token="title-md">
+          In the Euler–Lagrange equation, if the Lagrangian L does not explicitly depend on a generalized coordinate qⱼ (a cyclic coordinate), what is conserved?
+        </p>
+
+        <!-- Answer Options -->
+        <div id="options-list" class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Answer choices">
+          <button type="button" data-option-idx="0" class="quiz-option w-full p-gutter-md rounded bg-surface-container-low border border-outline hover:border-primary text-left flex items-center gap-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline flex items-center justify-center font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">A</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">The generalized velocity q̇ⱼ remains constant over time</span>
+          </button>
+
+          <button type="button" data-option-idx="1" class="quiz-option w-full p-gutter-md rounded bg-surface-container-low border border-outline hover:border-primary text-left flex items-center gap-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline flex items-center justify-center font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">B</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">The conjugate generalized momentum pⱼ = ∂L/∂q̇ⱼ is conserved</span>
+          </button>
+
+          <button type="button" data-option-idx="2" class="quiz-option w-full p-gutter-md rounded bg-surface-container-low border border-outline hover:border-primary text-left flex items-center gap-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline flex items-center justify-center font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">C</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">The kinetic energy T equals the potential energy V along the path</span>
+          </button>
+
+          <button type="button" data-option-idx="3" class="quiz-option w-full p-gutter-md rounded bg-surface-container-low border border-outline hover:border-primary text-left flex items-center gap-gutter-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="w-6 h-6 rounded-full bg-surface-container-high border border-outline flex items-center justify-center font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">D</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">The total mechanical energy E vanishes along the trajectory</span>
+          </button>
+        </div>
+
+        <!-- Inline Feedback Banner (hidden until selection) -->
+        <div id="feedback-banner" hidden class="p-gutter-md rounded bg-primary-container/60 border border-primary flex items-start gap-gutter-sm">
+          <span id="feedback-icon" class="material-symbols-outlined text-body-md text-primary mt-0.5" aria-hidden="true">check_circle</span>
+          <p id="feedback-copy" class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">
+            Correct — since ∂L/∂qⱼ = 0, the Euler–Lagrange equation reduces to d/dt(∂L/∂q̇ⱼ) = 0, so pⱼ is a constant of motion.
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="px-gutter-xl py-gutter-lg border-t border-outline bg-surface-container-low/60 flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Completing 3 checks restores star brightness.</span>
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <a href="../galaxy-map-workspace/GalaxyMapWorkspace.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Skip for now</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a id="next-question-btn" href="../galaxy-map-workspace/GalaxyMapWorkspace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+            <span id="next-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg">Check Answer</span>
+          </a>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const correctIdx = 1;
+      let selectedIdx = null;
+      const options = document.querySelectorAll('.quiz-option');
+      const banner = document.getElementById('feedback-banner');
+      const feedbackCopy = document.getElementById('feedback-copy');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const nextLabel = document.getElementById('next-btn-label');
+
+      options.forEach(opt => {
+        opt.addEventListener('click', () => {
+          selectedIdx = Number(opt.dataset.optionIdx);
+          options.forEach(o => {
+            o.classList.remove('border-primary', 'bg-surface-container-high');
+          });
+          opt.classList.add('border-primary', 'bg-surface-container-high');
+
+          banner.hidden = false;
+          if (selectedIdx === correctIdx) {
+            banner.className = 'p-gutter-md rounded bg-primary-container/60 border border-primary flex items-start gap-gutter-sm';
+            feedbackIcon.textContent = 'check_circle';
+            feedbackIcon.className = 'material-symbols-outlined text-body-md text-primary mt-0.5';
+            feedbackCopy.className = 'font-body text-body-sm text-on-primary-container';
+            feedbackCopy.textContent = 'Correct — since ∂L/∂qⱼ = 0, the Euler–Lagrange equation reduces to d/dt(∂L/∂q̇ⱼ) = 0, so pⱼ is a constant of motion.';
+          } else {
+            banner.className = 'p-gutter-md rounded bg-tertiary-container/70 border border-tertiary flex items-start gap-gutter-sm';
+            feedbackIcon.textContent = 'info';
+            feedbackIcon.className = 'material-symbols-outlined text-body-md text-tertiary mt-0.5';
+            feedbackCopy.className = 'font-body text-body-sm text-on-tertiary-container';
+            feedbackCopy.textContent = 'Not quite — set ∂L/∂qⱼ = 0 in the Euler–Lagrange equation and inspect which quantity has zero time derivative.';
+          }
+          nextLabel.textContent = 'Log Revision (+14%)';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

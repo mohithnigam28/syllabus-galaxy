@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Syllabus Modal — Syllabus Galaxy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-indigo': '#080C1A',
+        'frosted-slate': '#11182C',
+        'slate-border': '#24304F',
+        'starlight-white': '#F3F6FF',
+        'mastered-gold': '#FFE6A3',
+        'active-sky': '#6CC4FF',
+        'fading-amber': '#D98A4E',
+        'locked-slate': '#4E5D7E',
+        'primary': '#6CC4FF',
+        'on-primary': '#001E2F',
+        'primary-container': '#00344E',
+        'on-primary-container': '#C9E6FF',
+        'secondary': '#FFE6A3',
+        'on-secondary': '#241A00',
+        'secondary-container': '#3C2F00',
+        'on-secondary-container': '#FFEFCC',
+        'tertiary': '#D98A4E',
+        'on-tertiary': '#301400',
+        'tertiary-container': '#4F2500',
+        'on-tertiary-container': '#FFDCC5',
+        'surface': '#080C1A',
+        'surface-container-low': '#0D1224',
+        'surface-container': '#11182C',
+        'surface-container-high': '#18213A',
+        'surface-container-highest': '#202B4A',
+        'on-surface': '#F3F6FF',
+        'on-surface-variant': '#A4AAC5',
+        'outline': '#24304F',
+        'outline-variant': '#4E5D7E',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .observatory-sky {
+      background-color: #080C1A;
+      background-image:
+        radial-gradient(1px 1px at 14% 22%, rgba(243, 246, 255, 0.24) 50%, transparent 100%),
+        radial-gradient(1px 1px at 38% 68%, rgba(108, 196, 255, 0.2) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 72% 28%, rgba(255, 230, 163, 0.22) 50%, transparent 100%),
+        radial-gradient(1px 1px at 84% 74%, rgba(243, 246, 255, 0.2) 50%, transparent 100%);
+      background-size: 420px 360px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] observatory-sky relative flex items-center justify-center p-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Faint Background Constellation Silhouette -->
+    <svg viewBox="0 0 1440 900" class="pointer-events-none absolute inset-0 w-full h-full opacity-25" aria-hidden="true">
+      <line x1="180" y1="260" x2="380" y2="380" stroke="#24304F" stroke-width="1.2"></line>
+      <line x1="380" y1="380" x2="620" y2="310" stroke="#24304F" stroke-width="1.2"></line>
+      <line x1="620" y1="310" x2="880" y2="410" stroke="#6CC4FF" stroke-width="1.2"></line>
+      <line x1="880" y1="410" x2="1140" y2="290" stroke="#24304F" stroke-width="1.2"></line>
+      <circle cx="180" cy="260" r="6" fill="#FFE6A3"></circle>
+      <circle cx="380" cy="380" r="6" fill="#FFE6A3"></circle>
+      <circle cx="620" cy="310" r="5" fill="#D98A4E"></circle>
+      <circle cx="880" cy="410" r="6" fill="#6CC4FF"></circle>
+      <circle cx="1140" cy="290" r="4" fill="#4E5D7E"></circle>
+    </svg>
+
+    <!-- Backdrop Scrim -->
+    <div class="fixed inset-0 bg-surface/70 backdrop-blur-sm" aria-hidden="true"></div>
+
+    <!-- Centered Import Syllabus Modal -->
+    <section role="dialog" aria-modal="true" aria-labelledby="import-modal-title" class="relative z-10 w-full max-w-4xl rounded-lg bg-surface-container/95 backdrop-blur-md border border-outline flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <header class="px-gutter-xl py-gutter-lg border-b border-outline flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="import-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Import Syllabus</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paste course outline text or upload a PDF to map topics and prerequisite links.</p>
+        </div>
+
+        <!-- COMPONENT: button-icon -->
+        <a href="../galaxy-map-workspace/GalaxyMapWorkspace.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+        </a>
+      </header>
+
+      <!-- Modal Body: Two-Column Split (Source Input | Detected Topics & Links) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-outline">
+
+        <!-- Left Column: Source Input (5 cols) -->
+        <div class="lg:col-span-5 p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Course Name -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Course title</span>
+            <input type="text" value="Quantum Mechanics I (PHYS 401)" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-container-low text-on-surface border border-outline focus:border-primary focus:ring-0 text-body-md font-body">
+          </label>
+
+          <!-- PDF Dropzone -->
+          <div class="p-gutter-lg rounded-md border border-dashed border-outline-variant bg-surface-container-low/70 flex flex-col items-center text-center gap-gutter-sm hover:border-primary transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">picture_as_pdf</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Upload syllabus PDF</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Drop a .pdf file here or browse</span>
+            </div>
+          </div>
+
+          <!-- Paste Syllabus Text -->
+          <label class="flex flex-col gap-gutter-xs flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Or paste syllabus text</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 units</span>
+            </div>
+            <textarea rows="7" class="w-full p-gutter-md rounded bg-surface-container-low text-on-surface border border-outline focus:border-primary focus:ring-0 font-body text-body-sm resize-none">Week 1-2: Wave-Particle Duality &amp; Hilbert Spaces (Prereq: Linear Algebra)
+Week 3-4: Schrödinger Equation &amp; 1D Potentials (Prereq: Wave-Particle Duality, Differential Equations)
+Week 5-6: Harmonic Oscillator &amp; Ladder Operators (Prereq: Schrödinger Equation)
+Week 7-8: Angular Momentum &amp; Spin (Prereq: Harmonic Oscillator, Linear Algebra)
+Week 9-10: Hydrogen Atom &amp; Central Potential (Prereq: Angular Momentum)</textarea>
+          </label>
+        </div>
+
+        <!-- Right Column: Detected Topics & Editable Prerequisite Links (7 cols) -->
+        <div class="lg:col-span-7 p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Detected Topics &amp; Prerequisites</h2>
+              <span class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tabular-nums" data-design-text-token="mono-sm">5 stars</span>
+            </div>
+            <button type="button" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Add topic</span>
+            </button>
+          </div>
+
+          <!-- Editable Topic List -->
+          <div id="detected-topics-list" class="flex flex-col gap-gutter-sm max-h-[380px] overflow-y-auto pr-1">
+
+            <!-- Item 1 -->
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Wave-Particle Duality &amp; Hilbert Spaces</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Unit 1</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant mr-1" data-design-text-token="label-sm">Requires:</span>
+                <!-- COMPONENT: chip-input -->
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Linear Algebra</span>
+                  <button type="button" aria-label="Remove Linear Algebra" class="text-on-surface-variant hover:text-on-surface remove-prereq-btn">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+                <button type="button" class="px-gutter-sm py-0.5 rounded border border-dashed border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm">+ Link</button>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Schrödinger Equation &amp; 1D Potentials</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Unit 2</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant mr-1" data-design-text-token="label-sm">Requires:</span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Wave-Particle Duality</span>
+                  <button type="button" aria-label="Remove Wave-Particle Duality" class="text-on-surface-variant hover:text-on-surface remove-prereq-btn">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Differential Equations</span>
+                  <button type="button" aria-label="Remove Differential Equations" class="text-on-surface-variant hover:text-on-surface remove-prereq-btn">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-variant" aria-hidden="true"></span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Harmonic Oscillator &amp; Ladder Operators</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Unit 3</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant mr-1" data-design-text-token="label-sm">Requires:</span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Schrödinger Equation</span>
+                  <button type="button" aria-label="Remove Schrödinger Equation" class="text-on-surface-variant hover:text-on-surface remove-prereq-btn">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-variant" aria-hidden="true"></span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Angular Momentum &amp; Spin</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Unit 4</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant mr-1" data-design-text-token="label-sm">Requires:</span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Harmonic Oscillator</span>
+                  <button type="button" aria-label="Remove Harmonic Oscillator" class="text-on-surface-variant hover:text-on-surface remove-prereq-btn">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Linear Algebra</span>
+                  <button type="button" aria-label="Remove Linear Algebra" class="text-on-surface-variant hover:text-on-surface remove-prereq-btn">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-variant" aria-hidden="true"></span>
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hydrogen Atom &amp; Central Potential</span>
+                </div>
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Unit 5</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant mr-1" data-design-text-token="label-sm">Requires:</span>
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface border border-outline">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Angular Momentum</span>
+                  <button type="button" aria-label="Remove Angular Momentum" class="text-on-surface-variant hover:text-on-surface remove-prereq-btn">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">close</span>
+                  </button>
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <footer class="px-gutter-xl py-gutter-lg border-t border-outline bg-surface-container-low/60 flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Prerequisite chains will be arranged left-to-right on the star map.</span>
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <a href="../galaxy-map-workspace/GalaxyMapWorkspace.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </a>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="../galaxy-map-workspace/GalaxyMapWorkspace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Generate Galaxy</span>
+          </a>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.remove-prereq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chip = btn.closest('[data-component-type="chip"]');
+        if (chip) chip.remove();
+      });
+    });
+  </script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function () {
+  const title = document.querySelector('input[type="text"]'), area = document.querySelector('textarea'), sample = area.value;
+  const list = document.getElementById('detected-topics-list'), zone = document.querySelector('.border-dashed');
+  const file = document.createElement('input'); file.type = 'file'; file.accept = '.pdf,application/pdf'; file.hidden = true; zone.after(file);
+  const note = zone.querySelectorAll('span')[2]; zone.style.cursor = 'pointer'; zone.tabIndex = 0;
+  zone.onclick = () => file.click(); zone.onkeydown = e => { if (e.key === 'Enter') file.click(); };
+  zone.ondragover = e => e.preventDefault();
+  zone.ondrop = e => { e.preventDefault(); read(e.dataTransfer.files[0]); };
+  file.onchange = () => read(file.files[0]);
+  function parse(text) {
+    let unit = 'Syllabus'; const out = [];
+    text.split('\n').forEach(line => {
+      line = line.trim(); if (!line || /^(page\s*)?\d+$/i.test(line)) return;
+      const m = line.match(/^((?:unit|module|chapter|week|section)\b[^:]*)(?::\s*(.*))?$/i);
+      if (m) { if (/[;,]/.test(m[2] || '')) { unit = m[1]; line = m[2]; } else { unit = line; return; } }
+      line.split(/[;,•●▪]|\.\s+/).forEach(p => { p = p.replace(/^\s*([-–*]|\d+[.)])\s*/, '').replace(/\.$/, '').trim(); if (p.length > 2) out.push({ title: p, unit }); });
+    });
+    return out;
+  }
+  function preview() {
+    const t = parse(area.value); list.textContent = '';
+    t.forEach(x => { const d = document.createElement('div'); d.className = 'p-gutter-sm rounded bg-surface-container-low border border-outline font-body text-body-sm'; d.textContent = x.title + ' (' + x.unit + ')'; list.appendChild(d); });
+    const badge = list.parentElement.querySelector('.rounded-full'); if (badge) badge.textContent = t.length + ' stars';
+    area.parentElement.querySelector('.tabular-nums').textContent = new Set(t.map(x => x.unit)).size + ' units';
+  }
+  area.addEventListener('input', preview);
+  async function read(f) {
+    if (!f) return; note.textContent = 'Reading ' + f.name + '…';
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const doc = await pdfjsLib.getDocument({ data: await f.arrayBuffer(), isEvalSupported: false }).promise;
+      let s = '';
+      for (let n = 1; n <= doc.numPages; n++) { const c = await (await doc.getPage(n)).getTextContent(); s += c.items.map(i => i.str + (i.hasEOL ? '\n' : '')).join('') + '\n'; }
+      if (!s.trim()) { note.textContent = 'No text in this PDF (scanned?). Paste the topics below.'; return; }
+      area.value = s.trim(); title.value = f.name.replace(/\.pdf$/i, ''); preview();
+      note.textContent = f.name + ' loaded. Edit the text below if needed, then Generate Galaxy.';
+    } catch (e) { note.textContent = 'Could not read this PDF. Check your internet or paste the text.'; }
+  }
+  document.querySelector('[data-component-id="button-primary"]').addEventListener('click', e => {
+    const topics = parse(area.value);
+    if (area.value === sample || !topics.length) { e.preventDefault(); note.textContent = 'Upload a PDF or paste your own syllabus first.'; return; }
+    try {
+      const all = JSON.parse(localStorage.getItem('sg-courses')) || [], base = title.value.trim() || 'My syllabus';
+      const parts = Math.ceil(topics.length / 36);
+      for (let k = 0; k < parts; k++) {
+        const name = parts > 1 ? base + ' (' + (k + 1) + ')' : base, old = all.findIndex(c => c.name === name);
+        if (old > -1) all.splice(old, 1);
+        all.push({ name, topics: topics.slice(k * 36, k * 36 + 36) });
+      }
+      localStorage.setItem('sg-courses', JSON.stringify(all));
+    } catch (err) { e.preventDefault(); note.textContent = 'This browser could not save the syllabus.'; }
+  });
+})();
+</script>
+</body></html>

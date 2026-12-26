@@ -1,0 +1,829 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Map Workspace — Syllabus Galaxy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-indigo': '#080C1A',
+        'frosted-slate': '#11182C',
+        'slate-border': '#24304F',
+        'starlight-white': '#F3F6FF',
+        'mastered-gold': '#FFE6A3',
+        'active-sky': '#6CC4FF',
+        'fading-amber': '#D98A4E',
+        'locked-slate': '#4E5D7E',
+        'primary': '#6CC4FF',
+        'on-primary': '#001E2F',
+        'primary-container': '#00344E',
+        'on-primary-container': '#C9E6FF',
+        'secondary': '#FFE6A3',
+        'on-secondary': '#241A00',
+        'secondary-container': '#3C2F00',
+        'on-secondary-container': '#FFEFCC',
+        'tertiary': '#D98A4E',
+        'on-tertiary': '#301400',
+        'tertiary-container': '#4F2500',
+        'on-tertiary-container': '#FFDCC5',
+        'surface': '#080C1A',
+        'surface-container-low': '#0D1224',
+        'surface-container': '#11182C',
+        'surface-container-high': '#18213A',
+        'surface-container-highest': '#202B4A',
+        'on-surface': '#F3F6FF',
+        'on-surface-variant': '#A4AAC5',
+        'outline': '#24304F',
+        'outline-variant': '#4E5D7E',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle observatory starfield grain using pure CSS radial gradients */
+    .observatory-sky {
+      background-color: #080C1A;
+      background-image:
+        radial-gradient(1px 1px at 12% 18%, rgba(243, 246, 255, 0.28) 50%, transparent 100%),
+        radial-gradient(1px 1px at 27% 64%, rgba(243, 246, 255, 0.18) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 41% 22%, rgba(108, 196, 255, 0.22) 50%, transparent 100%),
+        radial-gradient(1px 1px at 58% 79%, rgba(243, 246, 255, 0.22) 50%, transparent 100%),
+        radial-gradient(1px 1px at 73% 31%, rgba(255, 230, 163, 0.2) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 86% 58%, rgba(243, 246, 255, 0.2) 50%, transparent 100%),
+        radial-gradient(1px 1px at 91% 14%, rgba(243, 246, 255, 0.25) 50%, transparent 100%),
+        radial-gradient(1px 1px at 19% 88%, rgba(243, 246, 255, 0.16) 50%, transparent 100%),
+        radial-gradient(1px 1px at 64% 11%, rgba(243, 246, 255, 0.2) 50%, transparent 100%);
+      background-size: 420px 360px;
+    }
+
+    @keyframes fadingRing {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.14); }
+    }
+    .fading-ring-pulse {
+      animation: fadingRing 3.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .star-node {
+      cursor: pointer;
+      transition: transform 150ms ease-out, opacity 150ms ease-out;
+    }
+    .star-node:hover { filter: brightness(1.3); }
+    .constellation-line {
+      transition: stroke 150ms ease-out, stroke-opacity 150ms ease-out, stroke-width 150ms ease-out;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] flex flex-col observatory-sky relative overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-30 h-14 px-gutter-xl bg-surface-container/85 backdrop-blur-md border-b border-outline flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Minimal Wordmark + Constellation Glyph -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="GalaxyMapWorkspace.html" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <line x1="4" y1="16" x2="10" y2="8" stroke="#4E5D7E" stroke-width="1.25"></line>
+            <line x1="10" y1="8" x2="19" y2="11" stroke="#6CC4FF" stroke-width="1.25"></line>
+            <line x1="10" y1="8" x2="14" y2="19" stroke="#24304F" stroke-width="1.25"></line>
+            <circle cx="4" cy="16" r="2" fill="#FFE6A3"></circle>
+            <circle cx="10" cy="8" r="2.75" fill="#6CC4FF"></circle>
+            <circle cx="19" cy="11" r="2" fill="#FFE6A3"></circle>
+            <circle cx="14" cy="19" r="1.5" fill="#D98A4E"></circle>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Syllabus Galaxy</span>
+        </a>
+      </div>
+
+      <!-- Center: Course Switcher Dropdown -->
+      <div class="relative flex items-center">
+        <button id="course-switcher-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container-high/90 border border-outline hover:border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span id="active-course-label" class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Classical Mechanics</span>
+          <span id="active-course-code" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">PHYS 301</span>
+          <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- Course Quick Switch Menu -->
+        <div id="course-menu" hidden role="listbox" aria-label="Switch course" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 p-gutter-xs rounded-md bg-surface-container/95 backdrop-blur-md border border-outline z-50 flex flex-col gap-gutter-xs">
+          <button type="button" data-course="Classical Mechanics" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-container-high text-left flex items-center justify-between hover:bg-surface-container-highest transition-colors duration-state-change">
+            <div class="flex flex-col">
+              <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Classical Mechanics</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">14 topics · 3 fading</span>
+            </div>
+            <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">check</span>
+          </button>
+          <button type="button" data-course="Electromagnetism" class="w-full px-gutter-md py-gutter-sm rounded text-left flex items-center justify-between hover:bg-surface-container-high transition-colors duration-state-change">
+            <div class="flex flex-col">
+              <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Electromagnetism</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">11 topics · 1 fading</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">82%</span>
+          </button>
+          <button type="button" data-course="Quantum Mechanics I" class="w-full px-gutter-md py-gutter-sm rounded text-left flex items-center justify-between hover:bg-surface-container-high transition-colors duration-state-change">
+            <div class="flex flex-col">
+              <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">Quantum Mechanics I</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">12 topics · 4 fading</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">54%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Search, Due for Revision Toggle Pill, Import Syllabus -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-52 lg:w-60">
+          <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search topics</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-body-md text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input id="topic-search" type="search" placeholder="Search topics..." class="w-full pl-9 pr-3 py-1.5 rounded bg-surface-container-low/90 text-on-surface placeholder-on-surface-variant border border-outline focus:border-primary focus:ring-0 text-body-sm font-body">
+        </label>
+
+        <!-- COMPONENT: chip-filter -->
+        <button id="revision-filter-btn" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-container-high/90 text-on-surface border border-outline hover:border-tertiary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Due for Revision</span>
+          <span id="revision-due-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container tabular-nums">3</span>
+        </button>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a id="import-syllabus-btn" href="../import-syllabus-modal/ImportSyllabusModal.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Import Syllabus</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <main class="relative flex-1 flex overflow-hidden">
+
+      <!-- Interactive Constellation Canvas -->
+      <section aria-label="Course constellation map" class="relative flex-1 overflow-hidden">
+        <!-- Subtle Unit Column Guides (top edge) -->
+        <div class="pointer-events-none absolute top-4 left-6 right-6 flex items-center justify-between text-on-surface-variant opacity-70 z-10 max-w-4xl">
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">I · Foundations</span>
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">II · Newtonian</span>
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">III · Conservation</span>
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">IV · Analytical</span>
+          <span class="font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">V · Advanced</span>
+        </div>
+
+        <!-- SVG Constellation Graph -->
+        <div id="galaxy-viewport" class="w-full h-full flex items-center justify-center transition-transform duration-surface-enter ease-surface-enter origin-center">
+          <svg id="constellation-svg" viewBox="0 0 1060 760" class="w-full h-full max-w-[1060px] max-h-[760px] select-none" role="img" aria-label="Classical Mechanics topic constellation graph">
+            <defs>
+              <!-- Radial Halos for Star States -->
+              <radialGradient id="halo-mastered" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFE6A3" stop-opacity="0.55"></stop>
+                <stop offset="45%" stop-color="#FFE6A3" stop-opacity="0.18"></stop>
+                <stop offset="100%" stop-color="#FFE6A3" stop-opacity="0"></stop>
+              </radialGradient>
+              <radialGradient id="halo-active" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#6CC4FF" stop-opacity="0.5"></stop>
+                <stop offset="50%" stop-color="#6CC4FF" stop-opacity="0.14"></stop>
+                <stop offset="100%" stop-color="#6CC4FF" stop-opacity="0"></stop>
+              </radialGradient>
+              <radialGradient id="halo-fading" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D98A4E" stop-opacity="0.45"></stop>
+                <stop offset="55%" stop-color="#D98A4E" stop-opacity="0.12"></stop>
+                <stop offset="100%" stop-color="#D98A4E" stop-opacity="0"></stop>
+              </radialGradient>
+
+              <!-- Directional Arrowheads -->
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 2 L 8 5 L 0 8 z" fill="#24304F"></path>
+              </marker>
+              <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 2 L 8 5 L 0 8 z" fill="#6CC4FF"></path>
+              </marker>
+              <marker id="arrow-prereq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 2 L 8 5 L 0 8 z" fill="#FFE6A3"></path>
+              </marker>
+            </defs>
+
+            <!-- Constellation Lines Layer -->
+            <g id="constellation-edges"></g>
+
+            <!-- Star Nodes Layer -->
+            <g id="constellation-nodes"></g>
+          </svg>
+        </div>
+
+        <!-- Floating Bottom-Left Legend & Zoom Bar -->
+        <div class="absolute bottom-5 left-6 z-20 flex items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-surface-container/85 backdrop-blur-md border border-outline">
+          <!-- 4 Star States Legend -->
+          <div class="flex items-center gap-gutter-lg pr-gutter-md border-r border-outline">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(255,230,163,0.7)]" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Mastered</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_6px_rgba(108,196,255,0.6)]" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Active</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-tertiary ring-2 ring-tertiary/30" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Fading</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-outline-variant" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Locked</span>
+            </div>
+          </div>
+
+          <!-- Zoom Controls + Fit Map -->
+          <div class="flex items-center gap-gutter-xs">
+            <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="w-7 h-7 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+            </button>
+            <span id="zoom-readout" class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-11 text-center" data-design-text-token="mono-sm">100%</span>
+            <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="w-7 h-7 rounded-full inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            </button>
+            <button id="fit-map-btn" type="button" class="ml-1 px-gutter-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface border border-outline font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Fit Map</span>
+            </button>
+            <a href="../revision-queue/RevisionQueueView.html" class="ml-1 px-gutter-sm py-1 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-tertiary border border-outline font-label text-label-sm transition-colors duration-state-change inline-flex items-center gap-1">
+              <span data-design-text-token="label-sm">Queue</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right-Side Topic Inspector Drawer (340px wide) -->
+      <aside id="inspector-drawer" aria-label="Topic inspector" class="w-[340px] shrink-0 bg-surface-container/85 backdrop-blur-md border-l border-outline flex flex-col justify-between p-gutter-xl overflow-y-auto z-20">
+        <div class="flex flex-col gap-gutter-xl">
+          <!-- Topic Header & Radial Mastery Ring -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span id="inspector-unit" class="font-mono text-mono-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">Unit 4 · Analytical</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Topic 08 / 13</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-gutter-md">
+              <h1 id="inspector-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Lagrangian Formalism</h1>
+
+              <!-- Small Radial Mastery Ring -->
+              <div class="relative w-14 h-14 shrink-0 flex items-center justify-center" aria-label="Mastery 68 percent">
+                <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                  <circle cx="28" cy="28" r="23" fill="none" stroke="#24304F" stroke-width="4"></circle>
+                  <circle id="inspector-ring-arc" cx="28" cy="28" r="23" fill="none" stroke="#D98A4E" stroke-width="4" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="46.2"></circle>
+                </svg>
+                <span id="inspector-pct" class="absolute font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">68%</span>
+              </div>
+            </div>
+
+            <!-- Status Badge -->
+            <div class="flex items-center">
+              <!-- COMPONENT: badge-warning -->
+              <span id="inspector-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border border-tertiary">
+                <span id="inspector-status-dot" class="w-1.5 h-1.5 rounded-full bg-tertiary" aria-hidden="true"></span>
+                <span id="inspector-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Fading — last revised 9 days ago</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Prerequisites Section -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-outline">
+            <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Prerequisites</h2>
+            <div id="inspector-prereqs" class="flex flex-wrap gap-gutter-sm">
+              <!-- COMPONENT: chip-action -->
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-target-star="vector-calculus" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Vector Calculus — Mastered</span>
+              </button>
+
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-target-star="work-energy" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline hover:border-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Work &amp; Energy — Mastered</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unlocks Section -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Unlocks</h2>
+            <div id="inspector-unlocks" class="flex flex-wrap gap-gutter-sm">
+              <!-- COMPONENT: chip-with-icon -->
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-target-star="hamiltonian-dynamics" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline hover:border-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Hamiltonian Dynamics</span>
+              </button>
+
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-target-star="small-oscillations" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline hover:border-tertiary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-sm text-tertiary" aria-hidden="true">arrow_forward</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Small Oscillations</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Revision Decay Mini-Sparkline -->
+          <div class="p-gutter-md rounded-md bg-surface-container-low/90 border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">14-Day Brightness Decay</span>
+              <span id="sparkline-delta" class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">-18%</span>
+            </div>
+            <svg id="decay-sparkline" viewBox="0 0 260 56" class="w-full h-14 overflow-visible" role="img" aria-label="Revision decay sparkline over 14 days">
+              <defs>
+                <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D98A4E" stop-opacity="0.28"></stop>
+                  <stop offset="100%" stop-color="#D98A4E" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="48" x2="260" y2="48" stroke="#24304F" stroke-width="1" stroke-dasharray="3 3"></line>
+              <path d="M 0 10 L 38 12 L 76 15 L 114 20 L 152 25 L 190 32 L 228 38 L 260 44 L 260 56 L 0 56 Z" fill="url(#spark-fill)"></path>
+              <path d="M 0 10 L 38 12 L 76 15 L 114 20 L 152 25 L 190 32 L 228 38 L 260 44" fill="none" stroke="#D98A4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="0" cy="10" r="2.5" fill="#FFE6A3"></circle>
+              <circle cx="260" cy="44" r="3.5" fill="#D98A4E" stroke="#080C1A" stroke-width="1.5"></circle>
+            </svg>
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">14d ago (86%)</span>
+              <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Today (68%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Actions -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-lg border-t border-outline mt-gutter-lg">
+          <!-- COMPONENT: button-primary -->
+          <button id="log-revision-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label hover:bg-primary-container hover:text-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log Revision</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <a id="self-check-btn" href="../quick-self-check-modal/QuickSelfCheckModal.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">quiz</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Quick Self-Check</span>
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const courses = {
+        'Classical Mechanics': {
+          code: 'PHYS 301',
+          defaultTopic: 'lagrangian',
+          topics: [
+            { id: 'vector-calculus', title: 'Vector Calculus', unit: 'Unit 1 · Foundations', x: 95, y: 210, mastery: 94, status: 'mastered', days: 2, prereqs: [], unlocks: ['kinematics', 'newtons-laws', 'central-forces', 'lagrangian'] },
+            { id: 'linear-algebra', title: 'Linear Algebra', unit: 'Unit 1 · Foundations', x: 95, y: 500, mastery: 91, status: 'mastered', days: 4, prereqs: [], unlocks: ['rotational-kinematics', 'small-oscillations'] },
+            { id: 'kinematics', title: 'Kinematics & Frames', unit: 'Unit 2 · Newtonian', x: 265, y: 155, mastery: 89, status: 'mastered', days: 5, prereqs: ['vector-calculus'], unlocks: ['newtons-laws'] },
+            { id: 'newtons-laws', title: "Newton's Laws", unit: 'Unit 2 · Newtonian', x: 280, y: 340, mastery: 92, status: 'mastered', days: 3, prereqs: ['vector-calculus', 'kinematics'], unlocks: ['work-energy', 'momentum-collisions'] },
+            { id: 'work-energy', title: 'Work & Energy', unit: 'Unit 3 · Conservation', x: 455, y: 245, mastery: 88, status: 'mastered', days: 6, prereqs: ['newtons-laws'], unlocks: ['central-forces', 'lagrangian'] },
+            { id: 'momentum-collisions', title: 'Momentum & Collisions', unit: 'Unit 3 · Conservation', x: 455, y: 485, mastery: 86, status: 'mastered', days: 7, prereqs: ['newtons-laws'], unlocks: ['rotational-kinematics'] },
+            { id: 'central-forces', title: 'Central Forces', unit: 'Unit 4 · Analytical', x: 645, y: 135, mastery: 64, status: 'fading', days: 11, prereqs: ['vector-calculus', 'work-energy'], unlocks: ['orbital-perturbations'] },
+            { id: 'lagrangian', title: 'Lagrangian Formalism', unit: 'Unit 4 · Analytical', x: 645, y: 335, mastery: 68, status: 'fading', days: 9, prereqs: ['vector-calculus', 'work-energy'], unlocks: ['hamiltonian-dynamics', 'small-oscillations'] },
+            { id: 'rotational-kinematics', title: 'Rotational Kinematics', unit: 'Unit 3 · Conservation', x: 645, y: 540, mastery: 74, status: 'active', days: 2, prereqs: ['linear-algebra', 'momentum-collisions'], unlocks: ['rigid-body'] },
+            { id: 'orbital-perturbations', title: 'Orbital Perturbations', unit: 'Unit 5 · Advanced', x: 845, y: 120, mastery: 0, status: 'locked', days: null, prereqs: ['central-forces'], unlocks: [] },
+            { id: 'hamiltonian-dynamics', title: 'Hamiltonian Dynamics', unit: 'Unit 5 · Advanced', x: 845, y: 270, mastery: 52, status: 'active', days: 1, prereqs: ['lagrangian'], unlocks: ['canonical-transforms'] },
+            { id: 'small-oscillations', title: 'Small Oscillations', unit: 'Unit 5 · Advanced', x: 845, y: 430, mastery: 61, status: 'fading', days: 10, prereqs: ['lagrangian', 'linear-algebra'], unlocks: [] },
+            { id: 'rigid-body', title: 'Rigid Body Motion', unit: 'Unit 5 · Advanced', x: 845, y: 590, mastery: 0, status: 'locked', days: null, prereqs: ['rotational-kinematics', 'lagrangian'], unlocks: [] },
+            { id: 'canonical-transforms', title: 'Canonical Transforms', unit: 'Unit 5 · Advanced', x: 985, y: 270, mastery: 0, status: 'locked', days: null, prereqs: ['hamiltonian-dynamics'], unlocks: [] }
+          ]
+        },
+        'Electromagnetism': {
+          code: 'PHYS 310',
+          defaultTopic: 'maxwells-equations',
+          topics: [
+            { id: 'vector-fields', title: 'Vector Fields & Div/Curl', unit: 'Unit 1 · Foundations', x: 105, y: 340, mastery: 96, status: 'mastered', days: 2, prereqs: [], unlocks: ['electrostatics', 'magnetostatics'] },
+            { id: 'electrostatics', title: 'Electrostatics & Gauss', unit: 'Unit 2 · Static Fields', x: 295, y: 200, mastery: 91, status: 'mastered', days: 4, prereqs: ['vector-fields'], unlocks: ['laplace-poisson', 'dielectrics'] },
+            { id: 'magnetostatics', title: 'Magnetostatics & Ampere', unit: 'Unit 2 · Static Fields', x: 295, y: 480, mastery: 88, status: 'mastered', days: 5, prereqs: ['vector-fields'], unlocks: ['faradays-law', 'magnetic-matter'] },
+            { id: 'laplace-poisson', title: "Laplace & Poisson Eqns", unit: 'Unit 3 · Boundary Value', x: 495, y: 150, mastery: 84, status: 'mastered', days: 6, prereqs: ['electrostatics'], unlocks: ['maxwells-equations'] },
+            { id: 'dielectrics', title: 'Electric Fields in Matter', unit: 'Unit 3 · Media', x: 495, y: 300, mastery: 79, status: 'active', days: 2, prereqs: ['electrostatics'], unlocks: ['em-waves'] },
+            { id: 'faradays-law', title: "Faraday's Induction", unit: 'Unit 3 · Electrodynamics', x: 495, y: 440, mastery: 63, status: 'fading', days: 10, prereqs: ['magnetostatics'], unlocks: ['maxwells-equations'] },
+            { id: 'magnetic-matter', title: 'Magnetism in Matter', unit: 'Unit 3 · Media', x: 495, y: 580, mastery: 87, status: 'mastered', days: 5, prereqs: ['magnetostatics'], unlocks: [] },
+            { id: 'maxwells-equations', title: "Maxwell's Equations", unit: 'Unit 4 · Synthesis', x: 705, y: 295, mastery: 76, status: 'active', days: 1, prereqs: ['laplace-poisson', 'faradays-law'], unlocks: ['em-waves', 'poynting-theorem'] },
+            { id: 'em-waves', title: 'EM Waves in Vacuum', unit: 'Unit 5 · Radiation', x: 895, y: 210, mastery: 58, status: 'active', days: 3, prereqs: ['maxwells-equations', 'dielectrics'], unlocks: ['waveguides'] },
+            { id: 'poynting-theorem', title: 'Poynting & Momentum', unit: 'Unit 5 · Conservation', x: 895, y: 420, mastery: 0, status: 'locked', days: null, prereqs: ['maxwells-equations'], unlocks: [] },
+            { id: 'waveguides', title: 'Waveguides & Cavities', unit: 'Unit 5 · Radiation', x: 995, y: 210, mastery: 0, status: 'locked', days: null, prereqs: ['em-waves'], unlocks: [] }
+          ]
+        },
+        'Quantum Mechanics I': {
+          code: 'PHYS 401',
+          defaultTopic: 'schrodinger-eqn',
+          topics: [
+            { id: 'hilbert-spaces', title: 'Hilbert Spaces & Bras', unit: 'Unit 1 · Formalism', x: 100, y: 220, mastery: 86, status: 'mastered', days: 4, prereqs: [], unlocks: ['dirac-notation', 'schrodinger-eqn'] },
+            { id: 'complex-analysis', title: 'Complex Wavefunctions', unit: 'Unit 1 · Foundations', x: 100, y: 490, mastery: 90, status: 'mastered', days: 3, prereqs: [], unlocks: ['schrodinger-eqn'] },
+            { id: 'dirac-notation', title: 'Operators & Commutators', unit: 'Unit 2 · Postulates', x: 290, y: 170, mastery: 62, status: 'fading', days: 9, prereqs: ['hilbert-spaces'], unlocks: ['uncertainty', 'angular-momentum'] },
+            { id: 'schrodinger-eqn', title: 'Schrödinger Equation', unit: 'Unit 2 · Dynamics', x: 290, y: 390, mastery: 71, status: 'active', days: 2, prereqs: ['hilbert-spaces', 'complex-analysis'], unlocks: ['1d-potentials', 'harmonic-oscillator'] },
+            { id: 'uncertainty', title: 'Uncertainty Principle', unit: 'Unit 3 · Measurement', x: 490, y: 140, mastery: 66, status: 'fading', days: 11, prereqs: ['dirac-notation'], unlocks: [] },
+            { id: '1d-potentials', title: '1D Wells & Tunneling', unit: 'Unit 3 · Systems', x: 490, y: 315, mastery: 59, status: 'fading', days: 8, prereqs: ['schrodinger-eqn'], unlocks: ['scattering'] },
+            { id: 'harmonic-oscillator', title: 'Harmonic Oscillator', unit: 'Unit 3 · Ladder Ops', x: 490, y: 490, mastery: 65, status: 'fading', days: 10, prereqs: ['schrodinger-eqn'], unlocks: ['angular-momentum'] },
+            { id: 'angular-momentum', title: 'Angular Momentum & Spin', unit: 'Unit 4 · 3D Quantum', x: 700, y: 340, mastery: 48, status: 'active', days: 1, prereqs: ['dirac-notation', 'harmonic-oscillator'], unlocks: ['hydrogen-atom', 'addition-spin'] },
+            { id: 'scattering', title: '1D Scattering Matrix', unit: 'Unit 4 · Transport', x: 700, y: 540, mastery: 0, status: 'locked', days: null, prereqs: ['1d-potentials'], unlocks: [] },
+            { id: 'hydrogen-atom', title: 'Hydrogen Atom', unit: 'Unit 5 · Central Pot.', x: 900, y: 240, mastery: 0, status: 'locked', days: null, prereqs: ['angular-momentum'], unlocks: ['perturbation'] },
+            { id: 'addition-spin', title: 'Addition of Spin', unit: 'Unit 5 · Coupling', x: 900, y: 440, mastery: 0, status: 'locked', days: null, prereqs: ['angular-momentum'], unlocks: [] },
+            { id: 'perturbation', title: 'Perturbation Theory', unit: 'Unit 5 · Approx.', x: 1005, y: 240, mastery: 0, status: 'locked', days: null, prereqs: ['hydrogen-atom'], unlocks: [] }
+          ]
+        }
+      };
+
+      let imported = [];
+      try { imported = JSON.parse(localStorage.getItem('sg-courses')) || []; } catch (e) {}
+      imported.forEach(c => {
+        const list = c.topics.map((t, i) => ({ id: 'u' + i, title: t.title.length > 22 ? t.title.slice(0, 21) + '…' : t.title, unit: t.unit,
+          x: 90 + (i % 6) * 176, y: 90 + Math.floor(i / 6) * 115 + (i % 2) * 24, mastery: 0, status: 'active', days: 0, prereqs: [], unlocks: [] }));
+        courses[c.name] = { code: 'IMPORTED', defaultTopic: 'u0', topics: list };
+        const menu = document.getElementById('course-menu'), b = menu.querySelector('[data-course]').cloneNode(true);
+        b.dataset.course = c.name; b.classList.remove('bg-surface-container-high');
+        const s = b.querySelectorAll('div span'); s[0].textContent = c.name; s[1].textContent = list.length + ' topics';
+        b.querySelector('[aria-hidden]')?.remove(); menu.appendChild(b);
+      });
+
+      let activeCourseName = 'Classical Mechanics';
+      let topics = courses[activeCourseName].topics;
+      let topicMap = Object.fromEntries(topics.map(t => [t.id, t]));
+      let selectedId = courses[activeCourseName].defaultTopic;
+      let filterDueOnly = false;
+      let searchQuery = '';
+      let zoomLevel = 1;
+
+      const edgesGroup = document.getElementById('constellation-edges');
+      const nodesGroup = document.getElementById('constellation-nodes');
+
+      function updateDueBadge() {
+        const dueCount = topics.filter(t => t.status === 'fading').length;
+        const badgeEl = document.getElementById('revision-due-count');
+        if (badgeEl) badgeEl.textContent = String(dueCount);
+      }
+
+      function switchCourse(courseName) {
+        if (!courses[courseName]) return;
+        activeCourseName = courseName;
+        topics = courses[courseName].topics;
+        topicMap = Object.fromEntries(topics.map(t => [t.id, t]));
+        document.getElementById('active-course-label').textContent = courseName;
+        document.getElementById('active-course-code').textContent = courses[courseName].code;
+        updateDueBadge();
+        selectTopic(courses[courseName].defaultTopic);
+      }
+
+      function getStatusColor(status) {
+        if (status === 'mastered') return '#FFE6A3';
+        if (status === 'active') return '#6CC4FF';
+        if (status === 'fading') return '#D98A4E';
+        return '#4E5D7E';
+      }
+
+      function renderGraph() {
+        edgesGroup.innerHTML = '';
+        nodesGroup.innerHTML = '';
+
+        const selected = topicMap[selectedId];
+        const activePrereqs = new Set(selected ? selected.prereqs : []);
+        const activeUnlocks = new Set(selected ? selected.unlocks : []);
+
+        // Draw edges
+        topics.forEach(target => {
+          target.prereqs.forEach(srcId => {
+            const src = topicMap[srcId];
+            if (!src) return;
+
+            const isPrereqEdge = target.id === selectedId;
+            const isUnlockEdge = src.id === selectedId;
+
+            const dx = target.x - src.x;
+            const dy = target.y - src.y;
+            const dist = Math.hypot(dx, dy) || 1;
+            const padStart = 16;
+            const padEnd = 20;
+            const x1 = src.x + (dx / dist) * padStart;
+            const y1 = src.y + (dy / dist) * padStart;
+            const x2 = target.x - (dx / dist) * padEnd;
+            const y2 = target.y - (dy / dist) * padEnd;
+
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x1);
+            line.setAttribute('y1', y1);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('class', 'constellation-line');
+
+            if (isPrereqEdge) {
+              line.setAttribute('stroke', '#FFE6A3');
+              line.setAttribute('stroke-width', '1.8');
+              line.setAttribute('stroke-opacity', '0.9');
+              line.setAttribute('marker-end', 'url(#arrow-prereq)');
+            } else if (isUnlockEdge) {
+              line.setAttribute('stroke', '#6CC4FF');
+              line.setAttribute('stroke-width', '1.8');
+              line.setAttribute('stroke-opacity', '0.9');
+              line.setAttribute('marker-end', 'url(#arrow-active)');
+            } else {
+              line.setAttribute('stroke', '#24304F');
+              line.setAttribute('stroke-width', '1.1');
+              line.setAttribute('stroke-opacity', filterDueOnly ? '0.25' : '0.75');
+              line.setAttribute('marker-end', 'url(#arrow-muted)');
+            }
+            edgesGroup.appendChild(line);
+          });
+        });
+
+        // Draw star nodes
+        topics.forEach(topic => {
+          const isSelected = topic.id === selectedId;
+          const isRelated = activePrereqs.has(topic.id) || activeUnlocks.has(topic.id);
+          const matchesSearch = !searchQuery || topic.title.toLowerCase().includes(searchQuery);
+          const matchesFilter = !filterDueOnly || topic.status === 'fading';
+          const dimmed = !matchesSearch || !matchesFilter;
+
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('transform', `translate(${topic.x}, ${topic.y})`);
+          g.setAttribute('class', 'star-node');
+          g.setAttribute('opacity', dimmed && !isSelected ? '0.24' : '1');
+          g.setAttribute('role', 'button');
+          g.setAttribute('tabindex', '0');
+          g.setAttribute('aria-label', `${topic.title}, ${topic.mastery}% mastery, ${topic.status}`);
+
+          if (topic.status === 'mastered') {
+            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            halo.setAttribute('r', '34');
+            halo.setAttribute('fill', 'url(#halo-mastered)');
+            g.appendChild(halo);
+          } else if (topic.status === 'active') {
+            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            halo.setAttribute('r', '26');
+            halo.setAttribute('fill', 'url(#halo-active)');
+            g.appendChild(halo);
+          } else if (topic.status === 'fading') {
+            const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            halo.setAttribute('r', '24');
+            halo.setAttribute('fill', 'url(#halo-fading)');
+            g.appendChild(halo);
+
+            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ring.setAttribute('r', '15');
+            ring.setAttribute('fill', 'none');
+            ring.setAttribute('stroke', '#D98A4E');
+            ring.setAttribute('stroke-width', '1.25');
+            ring.setAttribute('stroke-dasharray', '3 3');
+            ring.setAttribute('class', 'fading-ring-pulse');
+            g.appendChild(ring);
+          }
+
+          if (isSelected) {
+            const selRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            selRing.setAttribute('r', '20');
+            selRing.setAttribute('fill', 'none');
+            selRing.setAttribute('stroke', '#F3F6FF');
+            selRing.setAttribute('stroke-width', '1.5');
+            selRing.setAttribute('stroke-opacity', '0.85');
+            g.appendChild(selRing);
+          } else if (isRelated) {
+            const relRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            relRing.setAttribute('r', '14');
+            relRing.setAttribute('fill', 'none');
+            relRing.setAttribute('stroke', activePrereqs.has(topic.id) ? '#FFE6A3' : '#6CC4FF');
+            relRing.setAttribute('stroke-width', '1');
+            relRing.setAttribute('stroke-opacity', '0.55');
+            g.appendChild(relRing);
+          }
+
+          const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          const r = topic.status === 'mastered' ? 8.5 : topic.status === 'locked' ? 5.5 : 7.5;
+          core.setAttribute('r', r);
+          core.setAttribute('fill', getStatusColor(topic.status));
+          if (topic.status !== 'locked') {
+            core.setAttribute('stroke', '#F3F6FF');
+            core.setAttribute('stroke-width', '1');
+            core.setAttribute('stroke-opacity', '0.5');
+          }
+          g.appendChild(core);
+
+          const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label.setAttribute('y', '30');
+          label.setAttribute('text-anchor', 'middle');
+          label.setAttribute('fill', isSelected ? '#F3F6FF' : topic.status === 'locked' ? '#A4AAC5' : '#F3F6FF');
+          label.setAttribute('font-family', '"Space Grotesk", sans-serif');
+          label.setAttribute('font-size', isSelected ? '13' : '12');
+          label.setAttribute('font-weight', isSelected ? '600' : '500');
+          label.textContent = topic.title;
+          g.appendChild(label);
+
+          if (topic.status !== 'locked') {
+            const pct = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            pct.setAttribute('y', '45');
+            pct.setAttribute('text-anchor', 'middle');
+            pct.setAttribute('fill', getStatusColor(topic.status));
+            pct.setAttribute('font-family', '"JetBrains Mono", monospace');
+            pct.setAttribute('font-size', '11');
+            pct.textContent = `${topic.mastery}%`;
+            g.appendChild(pct);
+          }
+
+          g.addEventListener('click', () => selectTopic(topic.id));
+          g.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectTopic(topic.id);
+            }
+          });
+          nodesGroup.appendChild(g);
+        });
+      }
+
+      function selectTopic(id) {
+        if (!topicMap[id]) return;
+        selectedId = id;
+        const t = topicMap[id];
+        document.getElementById('inspector-unit').textContent = t.unit;
+        document.getElementById('inspector-title').textContent = t.title;
+        document.getElementById('inspector-pct').textContent = `${t.mastery}%`;
+
+        const ring = document.getElementById('inspector-ring-arc');
+        const circumference = 144.5;
+        ring.setAttribute('stroke-dashoffset', (circumference - (circumference * t.mastery) / 100).toFixed(1));
+        ring.setAttribute('stroke', getStatusColor(t.status));
+
+        const badge = document.getElementById('inspector-status-badge');
+        const dot = document.getElementById('inspector-status-dot');
+        const statusText = document.getElementById('inspector-status-text');
+
+        if (t.status === 'mastered') {
+          badge.className = 'inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-secondary';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-secondary';
+          statusText.textContent = `Mastered — revised ${t.days} days ago`;
+        } else if (t.status === 'active') {
+          badge.className = 'inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-primary';
+          statusText.textContent = `In progress — revised ${t.days} days ago`;
+        } else if (t.status === 'fading') {
+          badge.className = 'inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container border border-tertiary';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-tertiary';
+          statusText.textContent = `Fading — last revised ${t.days} days ago`;
+        } else {
+          badge.className = 'inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline';
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-outline-variant';
+          statusText.textContent = 'Locked — complete prerequisites';
+        }
+
+        const prereqEl = document.getElementById('inspector-prereqs');
+        prereqEl.innerHTML = t.prereqs.length
+          ? t.prereqs.map(pid => {
+              const pt = topicMap[pid];
+              const dotCls = pt.status === 'mastered' ? 'bg-secondary' : pt.status === 'fading' ? 'bg-tertiary' : pt.status === 'active' ? 'bg-primary' : 'bg-outline-variant';
+              const label = pt.status === 'mastered' ? 'Mastered' : pt.status === 'fading' ? 'Fading' : pt.status === 'active' ? 'Active' : 'Locked';
+              return `<button data-target-star="${pt.id}" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline hover:border-primary transition-colors duration-state-change"><span class="w-2 h-2 rounded-full ${dotCls}" aria-hidden="true"></span><span class="font-label text-label-sm">${pt.title} — ${label}</span></button>`;
+            }).join('')
+          : '<span class="font-body text-body-sm text-on-surface-variant">Foundational topic (no prerequisites)</span>';
+
+        const unlockEl = document.getElementById('inspector-unlocks');
+        unlockEl.innerHTML = t.unlocks.length
+          ? t.unlocks.map(uid => {
+              const ut = topicMap[uid];
+              const iconCls = ut.status === 'fading' ? 'text-tertiary' : ut.status === 'mastered' ? 'text-secondary' : 'text-primary';
+              return `<button data-target-star="${ut.id}" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline hover:border-primary transition-colors duration-state-change"><span class="material-symbols-outlined text-body-sm ${iconCls}" aria-hidden="true">arrow_forward</span><span class="font-label text-label-sm">${ut.title}</span></button>`;
+            }).join('')
+          : '<span class="font-body text-body-sm text-on-surface-variant">Capstone topic</span>';
+
+        document.querySelectorAll('[data-target-star]').forEach(btn => {
+          btn.addEventListener('click', () => selectTopic(btn.getAttribute('data-target-star')));
+        });
+
+        renderGraph();
+      }
+
+      document.querySelectorAll('[data-target-star]').forEach(btn => {
+        btn.addEventListener('click', () => selectTopic(btn.getAttribute('data-target-star')));
+      });
+
+      // Course switcher
+      const courseBtn = document.getElementById('course-switcher-btn');
+      const courseMenu = document.getElementById('course-menu');
+      courseBtn.addEventListener('click', () => {
+        const expanded = courseBtn.getAttribute('aria-expanded') === 'true';
+        courseBtn.setAttribute('aria-expanded', String(!expanded));
+        courseMenu.hidden = expanded;
+      });
+      courseMenu.querySelectorAll('[data-course]').forEach(opt => {
+        opt.addEventListener('click', () => {
+          const name = opt.getAttribute('data-course');
+          courseBtn.setAttribute('aria-expanded', 'false');
+          courseMenu.hidden = true;
+          switchCourse(name);
+        });
+      });
+
+      // Filter toggle
+      const filterBtn = document.getElementById('revision-filter-btn');
+      filterBtn.addEventListener('click', () => {
+        filterDueOnly = !filterDueOnly;
+        filterBtn.setAttribute('aria-pressed', String(filterDueOnly));
+        filterBtn.classList.toggle('border-tertiary', filterDueOnly);
+        filterBtn.classList.toggle('bg-tertiary-container', filterDueOnly);
+        renderGraph();
+      });
+
+      // Search input
+      document.getElementById('topic-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value.trim().toLowerCase();
+        renderGraph();
+      });
+
+      // Zoom controls
+      const viewport = document.getElementById('galaxy-viewport');
+      const zoomReadout = document.getElementById('zoom-readout');
+      function updateZoom(next) {
+        zoomLevel = Math.min(1.4, Math.max(0.75, next));
+        viewport.style.transform = `scale(${zoomLevel})`;
+        zoomReadout.textContent = `${Math.round(zoomLevel * 100)}%`;
+      }
+      document.getElementById('zoom-in-btn').addEventListener('click', () => updateZoom(zoomLevel + 0.1));
+      document.getElementById('zoom-out-btn').addEventListener('click', () => updateZoom(zoomLevel - 0.1));
+      document.getElementById('fit-map-btn').addEventListener('click', () => updateZoom(1));
+
+      // Log Revision CTA
+      document.getElementById('log-revision-btn').addEventListener('click', () => {
+        const t = topicMap[selectedId];
+        if (!t) return;
+        t.mastery = Math.min(98, t.mastery + 18);
+        t.days = 0;
+        t.status = t.mastery >= 85 ? 'mastered' : 'active';
+        updateDueBadge();
+        selectTopic(t.id);
+      });
+
+      renderGraph();
+      if (imported.length) switchCourse(imported[imported.length - 1].name);
+    })();
+  </script>
+
+
+</body></html>
