@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revision Queue View — Syllabus Galaxy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-indigo': '#080C1A',
+        'frosted-slate': '#11182C',
+        'slate-border': '#24304F',
+        'starlight-white': '#F3F6FF',
+        'mastered-gold': '#FFE6A3',
+        'active-sky': '#6CC4FF',
+        'fading-amber': '#D98A4E',
+        'locked-slate': '#4E5D7E',
+        'primary': '#6CC4FF',
+        'on-primary': '#001E2F',
+        'primary-container': '#00344E',
+        'on-primary-container': '#C9E6FF',
+        'secondary': '#FFE6A3',
+        'on-secondary': '#241A00',
+        'secondary-container': '#3C2F00',
+        'on-secondary-container': '#FFEFCC',
+        'tertiary': '#D98A4E',
+        'on-tertiary': '#301400',
+        'tertiary-container': '#4F2500',
+        'on-tertiary-container': '#FFDCC5',
+        'surface': '#080C1A',
+        'surface-container-low': '#0D1224',
+        'surface-container': '#11182C',
+        'surface-container-high': '#18213A',
+        'surface-container-highest': '#202B4A',
+        'on-surface': '#F3F6FF',
+        'on-surface-variant': '#A4AAC5',
+        'outline': '#24304F',
+        'outline-variant': '#4E5D7E',
+        'error': '#FF897D',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .observatory-sky {
+      background-color: #080C1A;
+      background-image:
+        radial-gradient(1px 1px at 16% 24%, rgba(243, 246, 255, 0.22) 50%, transparent 100%),
+        radial-gradient(1px 1px at 46% 72%, rgba(108, 196, 255, 0.16) 50%, transparent 100%),
+        radial-gradient(1px 1px at 79% 19%, rgba(255, 230, 163, 0.18) 50%, transparent 100%);
+      background-size: 420px 360px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col observatory-sky" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navigation Bar -->
+    <header class="relative z-30 h-14 px-gutter-xl bg-surface-container/85 backdrop-blur-md border-b border-outline flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../galaxy-map-workspace/GalaxyMapWorkspace.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+            <line x1="4" y1="16" x2="10" y2="8" stroke="#4E5D7E" stroke-width="1.25"></line>
+            <line x1="10" y1="8" x2="19" y2="11" stroke="#6CC4FF" stroke-width="1.25"></line>
+            <line x1="10" y1="8" x2="14" y2="19" stroke="#24304F" stroke-width="1.25"></line>
+            <circle cx="4" cy="16" r="2" fill="#FFE6A3"></circle>
+            <circle cx="10" cy="8" r="2.75" fill="#6CC4FF"></circle>
+            <circle cx="19" cy="11" r="2" fill="#FFE6A3"></circle>
+            <circle cx="14" cy="19" r="1.5" fill="#D98A4E"></circle>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">Syllabus Galaxy</span>
+        </a>
+      </div>
+
+      <!-- Center Course Switcher -->
+      <div class="flex items-center">
+        <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-surface-container-high/90 border border-outline text-on-surface">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Classical Mechanics</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">PHYS 301</span>
+          <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-52 lg:w-60">
+          <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search queue</span>
+          <span aria-hidden="true" class="material-symbols-outlined text-body-md text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+          <input id="queue-search" type="search" placeholder="Search fading topics..." class="w-full pl-9 pr-3 py-1.5 rounded bg-surface-container-low/90 text-on-surface placeholder-on-surface-variant border border-outline focus:border-primary focus:ring-0 text-body-sm font-body">
+        </label>
+
+        <!-- COMPONENT: chip-filter-active (Active on Queue View) -->
+        <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container border border-tertiary transition-colors duration-state-change">
+          <span class="w-2 h-2 rounded-full bg-tertiary" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Due for Revision</span>
+          <span id="queue-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">3</span>
+        </button>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../import-syllabus-modal/ImportSyllabusModal.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Import Syllabus</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Queue Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page Header & Summary Telemetry -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../galaxy-map-workspace/GalaxyMapWorkspace.html" class="inline-flex items-center gap-1 font-label text-label-sm text-primary hover:underline w-fit">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-sm">Back to Galaxy Map</span>
+          </a>
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface" data-design-text-token="display-lg">Revision Queue</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Dimming stars sorted by urgency so downstream prerequisites stay unlocked.</p>
+        </div>
+
+        <!-- 3 Compact Summary Metrics -->
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container/85 border border-outline flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Fading Stars</span>
+            <span id="metric-fading" class="font-mono text-mono-lg text-tertiary tabular-nums" data-design-text-token="mono-lg">3</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container/85 border border-outline flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Blocked Downstream</span>
+            <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">5</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md rounded-md bg-surface-container/85 border border-outline flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Avg. Time Since Review</span>
+            <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">10d</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revision Queue Table -->
+      <section aria-label="Fading topics sorted by urgency" class="rounded-md bg-surface-container/85 backdrop-blur-md border border-outline overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline bg-surface-container-low/70">
+                <th scope="col" class="px-gutter-xl py-gutter-md font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Topic</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Mastery</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Last Revised</th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Blocked Downstream</th>
+                <th scope="col" class="px-gutter-xl py-gutter-md font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody" class="divide-y divide-outline">
+
+              <!-- Row 1: Central Forces (Most Urgent) -->
+              <tr class="queue-row hover:bg-surface-container-high/50 transition-colors duration-state-change" data-topic="central forces">
+                <td class="px-gutter-xl py-gutter-lg">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="w-3 h-3 rounded-full bg-tertiary ring-4 ring-tertiary/20 shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col">
+                      <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Central Forces</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unit 4 · Analytical Mechanics</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">64%</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">11 days ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Orbital Perturbations</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="mark-revised-btn inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Mark Revised</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2: Small Oscillations -->
+              <tr class="queue-row hover:bg-surface-container-high/50 transition-colors duration-state-change" data-topic="small oscillations">
+                <td class="px-gutter-xl py-gutter-lg">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="w-3 h-3 rounded-full bg-tertiary ring-4 ring-tertiary/20 shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col">
+                      <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Small Oscillations</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unit 5 · Advanced</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">61%</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">10 days ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Normal Modes</span>
+                    <span class="px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Coupled Pendulums</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="mark-revised-btn inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Mark Revised</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3: Lagrangian Formalism -->
+              <tr class="queue-row hover:bg-surface-container-high/50 transition-colors duration-state-change" data-topic="lagrangian formalism">
+                <td class="px-gutter-xl py-gutter-lg">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="w-3 h-3 rounded-full bg-tertiary ring-4 ring-tertiary/20 shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col">
+                      <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Lagrangian Formalism</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unit 4 · Analytical Mechanics</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="font-mono text-mono-sm text-tertiary tabular-nums" data-design-text-token="mono-sm">68%</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">9 days ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Hamiltonian Dynamics</span>
+                    <span class="px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Rigid Body Motion</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="mark-revised-btn inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Mark Revised</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4: Watchlist (Momentum & Collisions) -->
+              <tr class="queue-row hover:bg-surface-container-high/50 transition-colors duration-state-change" data-topic="momentum &amp; collisions">
+                <td class="px-gutter-xl py-gutter-lg">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="w-3 h-3 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+                    <div class="flex flex-col">
+                      <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Momentum &amp; Collisions</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unit 3 · Conservation</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">86%</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">7 days ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-lg">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline font-label text-label-sm" data-design-text-token="label-sm">Rotational Kinematics</span>
+                  </div>
+                </td>
+                <td class="px-gutter-xl py-gutter-lg text-right">
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="mark-revised-btn inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-surface-container-high text-on-surface border border-outline hover:bg-surface-container-highest transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-sm text-on-surface-variant" aria-hidden="true">check</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Mark Revised</span>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let fadingCount = 3;
+      document.querySelectorAll('.mark-revised-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.queue-row');
+          if (!row || row.dataset.revised === 'true') return;
+          row.dataset.revised = 'true';
+          btn.disabled = true;
+          btn.className = 'inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm cursor-default';
+          btn.innerHTML = '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">done_all</span><span>Revised Today</span>';
+          row.classList.add('opacity-60');
+          if (fadingCount > 0) {
+            fadingCount -= 1;
+            document.getElementById('metric-fading').textContent = String(fadingCount);
+            document.getElementById('queue-count-badge').textContent = String(fadingCount);
+          }
+        });
+      });
+
+      document.getElementById('queue-search').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.queue-row').forEach(row => {
+          const match = !q || row.dataset.topic.includes(q);
+          row.hidden = !match;
+        });
+      });
+    })();
+  </script>
+
+
+<script>
+(function(){
+ const K='sg-revised-'+new Date().toDateString();
+ let done=[]; try{done=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+ const rows=[...document.querySelectorAll('.queue-row')];
+ rows.forEach(r=>{const b=r.querySelector('.mark-revised-btn'); if(!b)return;
+  if(done.includes(r.dataset.topic)) b.click();
+  b.addEventListener('click',()=>{if(!done.includes(r.dataset.topic)){done.push(r.dataset.topic);try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}}});
+ });
+})();
+</script>
+</body></html>
