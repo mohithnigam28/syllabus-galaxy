@@ -23,3 +23,6 @@ HTML, JavaScript, Tailwind CSS and PDF.js. Screens designed with Google Stitch.
 - Scanned (image-only) PDFs cannot be read
 - Imported syllabi stay in your browser only
 - Revision progress on imported stars resets on refresh
+
+## License
+Released under the MIT License. See [LICENSE](LICENSE).
